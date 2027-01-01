@@ -24,7 +24,7 @@
 <body>
 <main>
 <h1>Klipp'tower privacy policy</h1>
-<p class="meta">Effective 1 January 2027 · Developer: Dr J Dev · Contact: <a href="mailto:drjdev1975@gmail.com">drjdev1975@gmail.com</a></p>
+<p class="meta">Effective 1 January 2027 · Responsible for your data (controller): Dr J Dev, the developer · Contact: <a href="mailto:drjdev1975@gmail.com">drjdev1975@gmail.com</a></p>
 
 <p>Klipp'tower is a free, open-source app (GPL-3.0) for monitoring and controlling 3D printers that run Klipper and Moonraker, and for managing filament with Spoolman. This policy covers the app on Google Play, F-Droid, GitHub, Windows and Linux (package <code>eu.drj.klipptower</code>), and the notification services the developer runs for Klipp'tower users: the Klipp'tower relay (<code>relay.dr-j.eu</code>) and the Klipp'tower ntfy server (<code>ntfy.dr-j.eu</code>).</p>
 
@@ -83,14 +83,27 @@
   <li>a one-way fingerprint (hash) of the key, not the key itself, and a short key ID;</li>
   <li>the date the key was issued;</li>
   <li>a shortened form of the address it was requested from (the first three parts of an IPv4 address, such as <code>203.0.113.0/24</code>, or the first 48 bits of an IPv6 address);</li>
-  <li>the name the companion sent, which is normally the host name of the computer it runs on (at most 40 characters);</li>
-  <li>the key's limits and whether it has been revoked.</li>
+  <li>the name the companion sent: a random name such as <code>companion-3fa2c1</code>, unless you set one yourself in the companion's <code>[relay] name</code> setting (at most 40 characters);</li>
+  <li>the key's limits, whether it has been revoked, and the day it was last used.</li>
 </ul>
-<p>The developer receives a notification with these details when a key is issued, so that misuse can be spotted and the key revoked. The record is kept as long as the key exists. To have your key and its record deleted, write to the contact address above with the key ID; your companion stores it in <code>relay-key.json</code> next to its configuration file.</p>
+<p>The developer receives a notification with these details when a key is issued, so that misuse can be spotted and the key revoked. Keys that are not used for 90 days are deleted automatically with their record; a companion that comes back later simply gets a new key. Revoked keys are kept so that the revocation stays in force. To have your key and its record deleted sooner, write to the contact address above with the key ID; your companion stores it in <code>relay-key.json</code> next to its configuration file.</p>
 
 <h2>Server logs and abuse protection</h2>
-<p>The relay and the ntfy server sit behind a web server that keeps an access log for security: for each request, the time, the client IP address, the address requested (which, for ntfy, includes the topic name), the response status and the client's browser or app name. Notification contents and keys are not in this log. The log is rotated by size; only the most recent 100 MB are kept and older entries are deleted. The server runs CrowdSec, which reads this log to detect attacks and block abusive addresses. As part of the CrowdSec community, the IP address of a client that triggers an attack rule, with the rule it triggered, may be shared with CrowdSec (<a href="https://www.crowdsec.net/privacy-policy">CrowdSec privacy policy</a>). Ordinary use does not trigger these rules.</p>
+<p>The relay and the ntfy server sit behind a web server that keeps an access log for security: for each request, the time, the client IP address, the address requested (which, for ntfy, includes the topic name), the response status and the client's browser or app name. Notification contents and keys are not in this log. A new log file is started every day and files older than 14 days are deleted. The server runs CrowdSec, which reads this log to detect attacks and block abusive addresses. As part of the CrowdSec community, the IP address of a client that triggers an attack rule, with the rule it triggered, may be shared with CrowdSec (<a href="https://www.crowdsec.net/privacy-policy">CrowdSec privacy policy</a>). Ordinary use does not trigger these rules.</p>
 <p>The servers are hosted by OVHcloud in Germany (European Union).</p>
+
+<h2>Why this data is processed (legal basis)</h2>
+<table>
+  <tr><th>Processing</th><th>Legal basis (GDPR Art. 6(1))</th></tr>
+  <tr><td>Passing notifications through the relay, Firebase and the ntfy server, and holding webcam stills up to 1 hour</td><td>(b) necessary to provide the notification service you set up</td></tr>
+  <tr><td>Relay keys, their records and the new-key notification to the developer</td><td>(f) legitimate interest in keeping the free service available and preventing misuse</td></tr>
+  <tr><td>Server access log and CrowdSec, including sharing attacking addresses with CrowdSec</td><td>(f) legitimate interest in the security of the servers and their users</td></tr>
+  <tr><td>Optional diagnostics upload</td><td>(a) your choice to turn it on; you can turn it off at any time</td></tr>
+</table>
+<p>Where processing rests on legitimate interest, you may object to it; see "Your rights" below.</p>
+
+<h2>Where data is processed</h2>
+<p>The relay and the ntfy server are in Germany (EU). Firebase is operated by Google, which may process data in the United States; Google relies on the EU–US Data Privacy Framework and the European Commission's standard contractual clauses. The developer is based outside the European Union (in the United Arab Emirates) and may access the server logs and key records from there, for example when receiving a new-key notification; this data is limited to what is listed above (shortened addresses, random or chosen names, key IDs) and is used only to run and protect the service.</p>
 
 <h2>Optional diagnostics upload</h2>
 <p>Off by default. If you turn it on, the app uploads its diagnostics log, with passwords, keys and tokens removed, to a GitHub repository that you name, using an access token that you provide. The developer has no access to that repository unless you give it. GitHub processes the data as described in the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. You can turn it off at any time.</p>
@@ -105,6 +118,17 @@
   <li>Uninstalling the app deletes all data it stored on the device.</li>
   <li>For any question or request about your data, write to <a href="mailto:drjdev1975@gmail.com">drjdev1975@gmail.com</a>.</li>
 </ul>
+
+<h2>Your rights</h2>
+<p>If you are in the European Economic Area, the United Kingdom or another place with similar law, you have the right to:</p>
+<ul>
+  <li>get a copy of the personal data held about you (access), and to receive it in a portable format;</li>
+  <li>have it corrected or deleted;</li>
+  <li>restrict its processing, or object to processing based on legitimate interest;</li>
+  <li>withdraw a choice you made (such as the diagnostics upload) at any time;</li>
+  <li>complain to a data protection authority, for example the one where you live.</li>
+</ul>
+<p>To use these rights, write to <a href="mailto:drjdev1975@gmail.com">drjdev1975@gmail.com</a>. For relay records, include your key ID (in <code>relay-key.json</code> next to your companion's configuration) so the record can be found: the developer holds no name or email that links a key to you. You will get an answer within one month.</p>
 
 <h2>Security</h2>
 <p>Sign-in details are kept in the system's secure storage, and connections to the relay, the ntfy server, Firebase and GitHub use HTTPS. Connections to your printers use the addresses you enter; on a home network these are often plain HTTP, which is how Moonraker works by default.</p>
